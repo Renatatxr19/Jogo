@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameTech - Ark 2</title>
+  <style>
+    /* ======= RESET ======= */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: Arial, sans-serif; background: #250835; color:#f8f8f8; scroll-behavior: smooth; }
+
+    /* ======= NAVBAR ======= */
+    header {
+      background: #470c69;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+    .logo { font-size:1.5em; font-weight:bold; color:#f8f8f8; }
+    nav a { margin:0 15px; color:#fff; text-decoration:none; font-weight:bold; transition:0.3s; }
+    nav a:hover { color:#801b1b; }
+    .btn-nav { background:#8c4bc2; color:#fff; padding:8px 18px; border-radius:8px; text-decoration:none; transition:0.3s; }
+    .btn-nav:hover { background:#e2e7e9; }
+
+    /* ======= HERO ======= */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 80px 20px 20px 20px;
+      background-image: url('https://i.pinimg.com/736x/ac/12/fa/ac12fabe9685ebfa206862f4d40a12bd.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      color: #fcfcfc;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top:0; left:0; width:100%; height:100%;
+      background-color: rgba(0,0,0,0.5);
+      z-index:1;
+    }
+    .hero-content { position: relative; z-index:2; }
+    .hero h1 { font-size: 2.5em; text-transform: uppercase; margin-bottom: 15px; }
+    .hero p { margin-bottom: 20px; font-size:1.2em; }
+    .hero .btn { background:#570303; color:#f8f8f8; padding:15px 30px; border-radius:10px; text-decoration:none; font-size:1.2em; transition:0.3s; }
+    .hero .btn:hover { background:#8c0000; }
+
+    /* ====== ONDAS ====== */
+    .onda, .onda2 {
+      position:absolute; bottom:0; left:0; width:200%; height:100px;
+      background-repeat: repeat-x; opacity:0.4;
+    }
+    .onda { z-index:1; background:url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 100" xmlns="http://www.w3.org/2000/svg"><path fill="%23ffffff" d="M0,30 C300,100 900,0 1200,30 L1200,100 L0,100 Z"/></svg>') repeat-x; animation: onda 8s linear infinite; }
+    .onda2 { z-index:1; background:url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 100" xmlns="http://www.w3.org/2000/svg"><path fill="%23ffffff" d="M0,50 C400,0 800,100 1200,50 L1200,100 L0,100 Z"/></svg>') repeat-x; animation: onda2 10s linear infinite; opacity:0.3; }
+    @keyframes onda { 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
+    @keyframes onda2 { 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
+
+    /* ======= SECTIONS ======= */
+    section { padding:100px 20px; text-align:center; }
+    section h2 { font-size:2.5em; margin-bottom:30px; color:#f0f0f0; }
+
+    /* ======= CARDS ======= */
+    .cards { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; margin-top:22px; }
+    .card { width:250px; background: rgba(255,255,255,0.05); padding:25px; border-radius:12px; text-align:center; transition:0.3s; }
+    .card:hover { background: rgba(255,255,255,0.15); transform: translateY(-5px); }
+    .card-img { width:100%; height:300px; object-fit:cover; border-radius:10px; margin-bottom:10px; }
+    .btn { display:inline-block; padding:10px 20px; border-radius:10px; text-decoration:none; font-size:1em; margin-top:15px; transition:0.3s; color:#f8f8f8; }
+    .btn-ark2 { background:#9b9be0; } .btn-ark2:hover { background:#676ec7; }
+    .btn-gran { background:#9b9be0; } .btn-gran:hover { background:#676ec7; }
+    .btn-forza { background:#9b9be0; } .btn-forza:hover { background:#676ec7; }
+
+    /* ======= RESPONSIVIDADE ======= */
+    @media (max-width:768px){
+      .cards { flex-direction:column; align-items:center; }
+      .card { width:90%; }
+      .hero h1 { font-size:2em; }
+      .hero p { font-size:1em; }
+    }
+
+    /* ======= FOOTER ======= */
+    footer { background:#470c69; padding:15px; text-align:center; color:#f8f8f8; }
+  </style>
+</head>
+<body>
+
+  <!-- ======= NAVBAR ======= -->
+  <header>
+    <div class="logo">GameTech 🎮</div>
+    <nav>
+      <a href="#inicio">Home</a>
+      <a href="#Games">Games</a>
+      <a href="#Utilidades">Utilidades</a>
+      <a href="#Acessorios">Acessórios</a>
+    </nav>
+    <a href="#contato" class="btn-nav">Contato</a>
+  </header>
+
+  <!-- ======= HERO ======= -->
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <h1>Lançamento ARK 2</h1>
+      <p>Prepare-se! O Ark2 chega em 24/09/2025 com inovação e desempenho que vão revolucionar sua experiência tecnológica. Não fique de fora!</p>
+      <a href="#Games" class="btn">Compre Agora</a>
+    </div>
+    <div class="onda"></div>
+    <div class="onda2"></div>
+  </section>
+
+  <!-- ======= GAMES ======= -->
+  <section id="Games">
+    <h2>Games</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="https://i.pinimg.com/736x/ac/12/fa/ac12fabe9685ebfa206862f4d40a12bd.jpg" alt="ARK 2" class="card-img">
+        <h3>ARK 2</h3>
+        <p>📅 24/09/2025 - Prepare-se para uma experiência tecnológica revolucionária!.</p>
+        <a href="comprar-ark2.html" class="btn btn-ark2">Compre Agora</a>
+      </div>
+      <div class="card">
+        <img src="https://i.pinimg.com/1200x/2a/ff/10/2aff10c0e8e7e9e7a1e719fa34fd9646.jpg" alt="Gran Turismo 7" class="card-img">
+        <h3>Gran Turismo 7</h3>
+        <p>Experimente a simulação de corrida mais realista. Colecione e personalize carros, participe de competições e melhore suas habilidades de pilotagem.</p>
+        <a href="comprar-granturismo.html" class="btn btn-gran">Compre Agora</a>
+      </div>
+      <div class="card">
+        <img src="https://i.pinimg.com/736x/12/e0/c9/12e0c9c80a81c3423132cb532283b2e9.jpg" alt="Forza Horizon 5" class="card-img">
+        <h3>Forza Horizon 5</h3>
+        <p>Colecione e personalize seus carros favoritos no mundo aberto mexicano. Explore florestas, praias e desertos com clima dinâmico.</p>
+        <a href="comprar-forza.html" class="btn btn-forza">Compre Agora</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= UTILIDADES ======= -->
+  <section id="Utilidades">
+    <h2>Utilidades</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="https://i.pinimg.com/736x/25/b8/46/25b846578a665487f1c3fbb139024683.jpg" alt="Cadeira Gamer Snake Lancaster" class="card-img">
+        <h3>Cadeira Gamer Snake Lancaster CGF0001-B</h3>
+        <p>Cadeiras Gamer Snake Lancaster - aproveite oportunidades de promoção!</p>
+        <p><b>Baixa Procura</b></p>
+        <a href="comprar-cadeira.html" class="btn btn-forza">Compre Agora</a>
+      </div>
+      <div class="card">
+        <img src="https://i.pinimg.com/736x/69/50/82/695082caa33e275191ef8ee05bd9b316.jpg" alt="Mouse Gamer XTech" class="card-img">
+        <h3>Mouse Gamer XTech</h3>
+        <p>Mouse ergonômico com alta precisão, iluminação RGB, 6 botões programáveis e sensor óptico de 16000 DPI.</p>
+        <a href="comprar-mouse.html" class="btn btn-forza">Compre Agora</a>
+      </div>
+      <div class="card">
+        <img src="https://cdn.iset.io/assets/00665/produtos/5570/teclado-gamer-mec-nico-razer-blackwidow-v4-x-chroma-rgb-switch-razer-green-01.png" alt="Teclado Gamer Mecânico" class="card-img">
+        <h3>Teclado Gamer Mecânico XPro</h3>
+        <p>Teclado mecânico com switches silenciosos, iluminação RGB personalizável e teclas programáveis.</p>
+        <a href="comprar-teclado.html" class="btn btn-forza">Compre Agora</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= ACESSÓRIOS ======= -->
+  <section id="Acessorios">
+    <h2>Acessórios</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="https://down-br.img.susercontent.com/file/8b65f355403f22b2701607c3d02edfb5" alt="Suporte Gaming BG500" class="card-img">
+        <h3>Suporte Gaming BG500</h3>
+        <p>Acessório essencial para gamers que buscam conforto e desempenho.</p>
+          <p> - garanta já o seu antes que acabe!
+        </p>
+        <a href="comprar-bg500.html" class="btn btn-forza">Compre Agora</a>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTv8a3YqX-OAyMjivQXSDY-2dVi_VE8rhK_zGic6IjTqN7PK1XbQ1uhRJhjofIEXDsdvLU&usqp=CAU" alt="Mousepad RGB Gamer" class="card-img">
+        <h3>Mousepad RGB Gamer</h3>
+        <p>Mousepad grande com iluminação RGB personalizável, superfície otimizada para precisão e controle total em jogos competitivos.</p>
+        <a href="comprar-mousepad.html" class="btn btn-forza">Compre Agora</a>
+      </div>
+      <div class="card">
+        <img src="https://www.logitechstore.com.br/media/catalog/product/cache/105e6f420716e0751863c4b81f527d17/l/o/logitech098.png" alt="Headset Gamer Surround" class="card-img">
+        <h3>Headset Gamer Surround</h3>
+        <p>Headset com som 7.1 surround, microfone retrátil, conforto prolongado e iluminação RGB para total imersão nos jogos.</p>
+        <a href="comprar-headset.html" class="btn btn-forza">Compre Agora</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CONTATO ======= -->
+  <section id="contato">
+    <h2>Contato</h2>
+    <p>📧 Email: Renata.Teixeira@sempreceub.com</p>
+    <p>📞 Telefone: (61) 99923-8499</p>
+  </section>
+
+  <footer>
+    <p>© 2025 GameTech | Todos os direitos reservados</p>
+  </footer>
+</body>
+</html>
